@@ -7,7 +7,7 @@ project:
   name: "Financial Loss Optimization System"
   version: "1.0.0"
   author: "Sanjeev Kumar | IIT Bombay"
-  target_company: "American Express Gurgaon"
+  target_company: "Banking & Fintech"
   date: "May 2026"
 
 # Data Configuration
@@ -98,6 +98,6 @@ monitoring:
 # Streamlit App
 app:
   title: "Financial Loss Optimization System"
-  subtitle: "Credit Card Fraud Detection | American Express Style"
+  subtitle: "Credit Card Fraud Detection | Banking & Fintech"
   default_fp_cost: 50
   default_fn_cost_multiplier: 1.0

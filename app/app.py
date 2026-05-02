@@ -2,7 +2,7 @@
 Credit Card Fraud Detection — Financial Decision System
 Streamlit Dashboard
 Author: Sanjeev Kumar | IIT Bombay
-Target: American Express Gurgaon
+Domain: Banking & Fintech
 """
 
 import streamlit as st
@@ -138,7 +138,7 @@ st.markdown(
 )
 st.markdown(
     "<p style='text-align:center;color:#999'>"
-    "Sanjeev Kumar | IIT Bombay | Target: American Express Gurgaon"
+    "Sanjeev Kumar | IIT Bombay | Domain: Banking & Fintech"
     "</p>",
     unsafe_allow_html=True,
 )
@@ -625,7 +625,7 @@ The limitations below are acknowledged explicitly — hiding them would be disho
             ("REVIEW volume is zero",
              "With average transaction ~Rs.88, the Rs.50 review cost is rarely "
              "the minimum option. This is cost-aware decisioning, not a flaw. "
-             "In a real Amex system with larger amounts, REVIEW volume would increase."),
+             "In a real production system with larger amounts, REVIEW volume would increase."),
             ("SHAP sample is fraud-enriched",
              "Global SHAP plots use all fraud + 1,000 genuine — not representative "
              "of production distribution. Done to ensure fraud patterns are visible."),
@@ -648,9 +648,9 @@ The limitations below are acknowledged explicitly — hiding them would be disho
 
     st.divider()
 
-    st.subheader("What a Real Amex System Would Add")
+    st.subheader("What a Real Production System Would Add")
     st.markdown("""
-| Feature | This Project | Real Amex System |
+| Feature | This Project | Real Production System |
 |---------|-------------|-----------------|
 | Features | Time + Amount + V1-V28 (PCA) | Merchant, location, device, customer history |
 | Customer context | None | 200+ rolling window features per card |

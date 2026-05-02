@@ -2,7 +2,7 @@
 # Financial Loss Optimization System
 # Credit Card Fraud Detection
 # Author: Sanjeev Kumar | IIT Bombay
-# Target: American Express Gurgaon
+# Domain: Banking & Fintech
 # ============================================================
 
 # Core Data Science

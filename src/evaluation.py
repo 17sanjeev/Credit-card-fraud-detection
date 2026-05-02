@@ -29,7 +29,7 @@ def calculate_ks_statistic(
     """
     KS (Kolmogorov-Smirnov) Statistic
     
-    Banking standard metric! Amex loves this!
+    Banking standard metric! Banks use this!
     Measures maximum separation between fraud and genuine distributions
     
     KS > 40% = Good model
@@ -69,7 +69,7 @@ def calculate_psi(
     Population Stability Index (PSI)
     
     Measures if model performance is drifting over time!
-    Used for model monitoring at Amex.
+    Used for model monitoring in banking.
     
     PSI < 0.1  = No significant change ✅
     PSI 0.1-0.2 = Slight change ⚠️
@@ -112,7 +112,7 @@ def calculate_recall_at_precision(
     Recall at fixed Precision level
     
     Business use: "What recall can we achieve while maintaining
-    95% precision?" — common Amex interview question!
+    95% precision?" — common banking interview question!
     
     Args:
         y_true: Actual labels

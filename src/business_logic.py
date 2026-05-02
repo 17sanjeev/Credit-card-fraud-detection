@@ -9,7 +9,7 @@ Implements:
 4. Threshold Optimization
 5. Business Impact Reporting
 
-This is what Amex interviewers want to see!
+This is what banking interviewers want to see!
 """
 import numpy as np
 import pandas as pd
@@ -79,7 +79,7 @@ def make_decision(
                
     REVIEW   → ₹100 ≤ expected_loss ≤ ₹500
                Medium risk — human review needed
-               (Amex fraud analyst reviews these!)
+               (banking fraud analyst reviews these!)
                
     DECLINE  → expected_loss > ₹500
                High risk — block transaction immediately
@@ -116,7 +116,7 @@ def calculate_business_impact(
     Calculate real business impact in ₹
     
     This is what separates business DS from academic DS!
-    Amex doesn't care about AUC — they care about ₹ saved!
+    Banks don't care about AUC — they care about ₹ saved!
     
     Args:
         y_true: Actual labels (0=genuine, 1=fraud)
