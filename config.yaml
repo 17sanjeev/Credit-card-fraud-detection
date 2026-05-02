@@ -1,0 +1,103 @@
+# ============================================================
+# Financial Loss Optimization System
+# Configuration File — Single Source of Truth
+# ============================================================
+
+project:
+  name: "Financial Loss Optimization System"
+  version: "1.0.0"
+  author: "Sanjeev Kumar | IIT Bombay"
+  target_company: "American Express Gurgaon"
+  date: "May 2026"
+
+# Data Configuration
+data:
+  raw_path: "data/raw/creditcard.csv"
+  processed_path: "data/processed/"
+  target_column: "Class"
+  time_column: "Time"
+  amount_column: "Amount"
+  
+  # Time-based split ratios (NOT random!)
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+# Business Cost Matrix (CRITICAL!)
+# These numbers define our optimization target
+costs:
+  # Cost of missing actual fraud
+  # = Full transaction amount lost
+  false_negative_cost_multiplier: 1.0  # 100% of transaction amount
+  
+  # Cost of blocking genuine customer
+  # = Customer friction + lost goodwill
+  false_positive_cost: 50  # Fixed ₹50 per blocked genuine transaction
+
+# Decision Tier Thresholds
+# Based on Expected Loss = fraud_probability × transaction_amount
+decision_tiers:
+  approve_threshold: 100    # expected_loss < ₹100 → APPROVE
+  review_threshold: 500     # ₹100-500 → REVIEW, >₹500 → DECLINE
+
+# Model Configuration
+models:
+  logistic_regression:
+    name: "Baseline Logistic Regression"
+    max_iter: 1000
+    random_state: 42
+    
+  xgboost:
+    name: "Primary XGBoost Model"
+    n_estimators: 500
+    learning_rate: 0.05
+    max_depth: 6
+    min_child_weight: 1
+    gamma: 0
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    eval_metric: "aucpr"      # PR-AUC — correct for imbalanced!
+    early_stopping_rounds: 50
+    random_state: 42
+    # scale_pos_weight calculated dynamically from data
+
+# Feature Engineering
+features:
+  amount_buckets:
+    tiny: 10
+    small: 100
+    medium: 1000
+    large: 10000
+    # above large = xlarge
+    
+  high_risk_hour_start: 22  # 10 PM
+  high_risk_hour_end: 6     # 6 AM
+  high_amount_threshold: 1000
+
+# Evaluation Metrics
+evaluation:
+  primary_metric: "pr_auc"     # Main metric for fraud
+  secondary_metrics:
+    - "roc_auc"
+    - "ks_statistic"
+    - "recall_at_95_precision"
+  business_metrics:
+    - "net_benefit"
+    - "fraud_caught_amount"
+    - "fp_cost_total"
+    - "roi_percent"
+
+# Model Monitoring
+monitoring:
+  psi_threshold_warning: 0.1   # Slight drift
+  psi_threshold_critical: 0.2  # Retrain needed!
+  performance_drop_threshold: 0.05  # 5% PR-AUC drop
+
+# Streamlit App
+app:
+  title: "Financial Loss Optimization System"
+  subtitle: "Credit Card Fraud Detection | American Express Style"
+  default_fp_cost: 50
+  default_fn_cost_multiplier: 1.0

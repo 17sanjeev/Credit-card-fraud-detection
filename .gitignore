@@ -1,0 +1,45 @@
+# Data files (never commit raw data!)
+data/raw/
+data/processed/
+*.csv
+
+# Model files (large binary files)
+models/*.pkl
+models/*.joblib
+models/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Environment
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reports (generated files)
+reports/*.html
+reports/*.png
+
+# Logs
+*.log

@@ -1,0 +1,28 @@
+{
+  "final_system": "Expected-Cost Decision System",
+  "final_selected_system": "Expected-Cost Decision System",
+  "model": "XGBoost + Isotonic Calibration",
+  "decision_layer": "Expected-Cost Minimization",
+  "selection_reason": [
+    "Uses calibrated fraud probability",
+    "Minimizes expected business cost per transaction",
+    "Avoids arbitrary fixed thresholds",
+    "Avoids forced percentile capacity constraints",
+    "Interpretable and explainable to stakeholders"
+  ],
+  "cost_assumptions": {
+    "review_cost_rs": 50,
+    "fp_base_cost_rs": 200,
+    "fp_interchange_rate": 0.015,
+    "fn_cost": "100% of transaction amount"
+  },
+  "note_on_net_benefit": "Selective Percentile = ₹727 | Expected-Cost = ₹715. The percentile system has a slightly higher numerical net benefit. However, Expected-Cost is selected because it is more interpretable, stable, and economically defensible.",
+  "note_on_zero_review": "REVIEW volume is zero because with average transaction ~₹88 and review cost ₹50, manual review is rarely the minimum-cost action. This reflects cost-aware decisioning, not a model flaw. In production with larger transactions, REVIEW volume would increase.",
+  "note_on_percentile": "Percentile system is an experiment only. Zero EL ties after calibration prevent the intended 5/15 split from being achieved. It is not used in production.",
+  "test_results": {
+    "fixed_threshold_net_benefit": -722.23,
+    "percentile_net_benefit": 726.81,
+    "expected_cost_net_benefit": 715.49,
+    "expected_cost_catch_rate_pct": 65.38
+  }
+}
