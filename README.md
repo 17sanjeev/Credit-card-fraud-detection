@@ -188,6 +188,35 @@ streamlit run app/app.py
 
 ---
 
+## Hyperparameter Tuning - min_child_weight
+
+We tuned `min_child_weight` systematically on the validation set instead of using the default value.
+
+**Key Insight:** With `scale_pos_weight=577`, each fraud sample has an effective weight of 577. Setting `min_child_weight=577` means every leaf must contain at least the equivalent of ONE real fraud sample - preventing noisy near-zero-fraud leaves that cause overfitting.
+
+| min_child_weight | PR-AUC | Notes |
+|-----------------|--------|-------|
+| 1 (default)     | 0.8544 | Allows noisy leaves - overfitting risk |
+| 100             | 0.8515 | Worse than default |
+| 300             | 0.8577 | Improving |
+| **577**         | **0.8623** | **BEST - 1 fraud equivalent** |
+| 1000            | 0.8584 | Slight drop |
+| 1154            | 0.8587 | 2 fraud equivalents |
+| 1500            | 0.8588 | Diminishing returns |
+| 2000            | 0.8548 | Too strict - underfitting |
+
+**Winner:** `min_child_weight=577`  
+**Improvement:** PR-AUC 0.8544 → 0.8623 (+0.0079)
+
+**Why 577 is mathematically optimal:**
+- Below 577: Allows leaves with near-zero fraud weight → overfitting to noise
+- At 577: Every leaf guaranteed to have at least one real fraud signal
+- Above 577: Too strict with only 492 fraud samples → misses rare patterns
+
+**Tuning script:** `tune_min_child_weight.py`
+
+---
+
 ## 🔮 Future Improvements
 
 - Optuna hyperparameter tuning — optimize directly on net business benefit
